@@ -1,0 +1,7 @@
+<div class="card-content hide-option roll-result center flexrow flexAlignCenter {{extraClass}}">
+    {{#each dice}}
+        <a class="dieButton {{#if (lookup this ../selectedProp)}}dieSelected{{/if}}" data-action="{{../action}}" data-index="{{this.index}}">
+            <span data-tooltip="{{this.tooltip}}" class="{{this.spanClass}}">{{this.currentValue}}</span>
+        </a>
+    {{/each}}
+</div>
