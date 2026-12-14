@@ -280,24 +280,11 @@ export default class GodsMenu extends HandlebarsApplicationMixin(ApplicationV2) 
         return groupActor?.system?.actors?.size ? [...groupActor.system.actors] : [];
     }
 
-    static getTrackedActors() {
-        const tracked = game.settings.get('dsa5', 'trackedActors') || {};
-        if (!tracked.actors?.length) return [];
-        return game.actors
-            .filter((actor) => tracked.actors.includes(actor.id))
-            .sort((a, b) => tracked.actors.indexOf(a.id) - tracked.actors.indexOf(b.id));
-    }
-
     getAvailableActors() {
-        const groupMembers = GodsMenu.getGroupMemberActors(this.groupActor);
-        const tracked = GodsMenu.getTrackedActors();
-        let actors;
-        if (groupMembers.length) {
-            const seen = new Set(groupMembers.map((actor) => actor.id));
-            actors = [...groupMembers, ...tracked.filter((actor) => !seen.has(actor.id))];
-        } else if (tracked.length) {
-            actors = tracked;
-        } else {
+        let actors = this.groupActor
+            ? GodsMenu.getGroupMemberActors(this.groupActor)
+            : (game.dsa5?.dataModels?.Actor?.group?.rosterActors?.() ?? []);
+        if (!actors.length && !this.groupActor) {
             actors = game.actors.filter((actor) => actor.hasPlayerOwner);
         }
         if (!game.user.isGM) actors = actors.filter((actor) => actor.isOwner);
@@ -320,12 +307,11 @@ export default class GodsMenu extends HandlebarsApplicationMixin(ApplicationV2) 
             this.actor = availableActors.length === 1 ? availableActors[0] : game.user.character;
         }
 
-        const fatePoints = this.actor
-            ? DSA5GodsMenuConfig.buildSchipDots(
-                this.actor.system.status.fatePoints.current || 0,
-                this.actor.system.status.fatePoints.value || 0,
-            )
-            : [];
+        let fatePoints = [];
+        if (this.actor) {
+            const { current, max } = DSA5GodsMenuConfig.getPersonalSchip(this.actor);
+            fatePoints = DSA5GodsMenuConfig.buildSchipDots(max, current);
+        }
 
         const specialPointsGroups = [];
         const specialPoints = foundry.utils.getProperty(this.actor, 'flags.dsa5.specialPoints');
