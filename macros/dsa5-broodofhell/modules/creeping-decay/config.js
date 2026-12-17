@@ -16,7 +16,7 @@ export const TEMPLATES = Object.freeze({
 export const CREEPING_DECAY_STATUS = Object.freeze({
     id: STATUS_ID,
     name: "CONDITION.creepingDecay",
-    img: "icons/svg/biohazard.svg",
+    img: "icons/svg/aura.svg",
     description: "CONDITIONDESCRIPTION.creepingDecay",
     system: {
         condition: {
