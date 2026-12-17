@@ -1,0 +1,10 @@
+<div class="dsa5 chat-card dsa-flex-col dsa-gap-sm creeping-decay-card">
+  <h3 class="underlined-header dsamb-0">
+    {{localize "CONDITION.creepingDecay"}} – {{localize "BROODOFHELL.creepingDecay.daemonRotTitle"}}
+  </h3>
+  {{#if missing}}
+    <p class="dsam-0">{{localize "BROODOFHELL.creepingDecay.daemonRotMissing" actor=actorName disease=diseaseName}}</p>
+  {{else}}
+    <p class="dsam-0">{{localize "BROODOFHELL.creepingDecay.daemonRotApplied" actor=actorName disease=diseaseName}}</p>
+  {{/if}}
+</div>
